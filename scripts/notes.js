@@ -176,7 +176,7 @@ export function makeOxeia(){
 
 export function deleteNote(){
 
-    document.querySelector('.note.selected')?.remove()
+    document.querySelector(':is(.note, .white, .newline, .textBox).selected')?.remove()
     addTextboxIDs()
 }
 
@@ -224,19 +224,28 @@ export function newSpace(){
     
     const whiteSpace=document.createElement('div')
     whiteSpace.classList.add('white');
-    paperContent.appendChild(whiteSpace)
+    const selected = document.querySelector('.note.selected')
+        if (selected){
+            selected.after(whiteSpace)
+        }
+        else {
+            paperContent.appendChild(whiteSpace)   
+        }
 }
-
-
 
 export function newLine(){
     
     const line=document.createElement('div')
     line.classList.add('newline');
-   
-    paperContent.appendChild(line)
-}
 
+    const selected = document.querySelector('.note.selected')
+        if (selected){
+            selected.after(line)
+        }
+        else {
+            paperContent.appendChild(line)   
+        }
+}
 
 export function getNextNote(note){
 

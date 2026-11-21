@@ -4,27 +4,41 @@ export function addTextBox(){
 
     const textBoxFont = document.getElementById('textBoxFont').value
     const textBoxFontSize = document.getElementById('textBoxFontSize').value
+    
 
     const textBox=document.createElement('div')
-    textBox.classList.add('textBox', 'textBox-selected');
+    textBox.classList.add('textBox', 'selected');
+    textBox.innerHTML='&nbsp;'
+    textBox.setAttribute('onclick', "event.stopPropagation(); ")
+    
+    textBox.addEventListener('click', function (event) {
 
-    textBox.setAttribute('contenteditable', 'true');
-    textBox.setAttribute('onclick', "event.stopPropagation(); this.focus(); ")
-    textBox.addEventListener('mousedown', function (event) {
-
-    if (event.button === 1 || event.button === 2) {
-        event.preventDefault();
-    }
+        if (!textBox.classList.contains('selected')){ 
+            textBox.classList.add('selected')
+        }
 });
 
-    textBox.addEventListener('auxclick', function (event) {
-        event.preventDefault();
-        this.classList.add('textBox-selected');
+    textBox.addEventListener('dblclick', function (event) {
+ 
+        this.setAttribute('contentEditable', 'true')          
 });
 
-    textBox.addEventListener('contextmenu', function (event) {
-        event.preventDefault();
+    textBox.addEventListener('keydown', function (event) {
+ 
+        if(event.key == 'Escape'){
+            if (this.getAttribute('contentEditable')=='true'){
+                this.setAttribute('contentEditable', 'false')
+
+            }
+            else if (this.classList.contains('selected')){
+                this.classList.remove('selected')
+            }
+
+        }          
 });
+
+
+
 
     if (textBoxFont=="MKD"){
         textBox.style.fontFamily = 'Calibri';
@@ -39,18 +53,7 @@ export function addTextBox(){
         textBox.style.color='#ed0000'
     }
 
-    const textBoxPosition = document.getElementById('textBoxPosition').value
 
-    if(textBoxPosition == 'top'){
-        textBox.style.setProperty('top', '0')
-
-    }
-    else if(textBoxPosition == 'mid'){
-        textBox.style.setProperty('top', '350px')
-    }
-    else if(textBoxPosition == 'bottom'){
-        textBox.style.setProperty('top', '850px')
-    }
 
     if (document.getElementById('twoColumns').checked){
         textBox.style.setProperty('column-count', '2')
@@ -99,7 +102,6 @@ export function activetePageNumbers(){
 export function updatePageNumber(value){
         document.getElementById('pageNumber').innerText = value;
 }
-
 
 
 export function justify(){

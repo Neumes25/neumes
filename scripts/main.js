@@ -36,40 +36,36 @@ function init(){
 
     document.addEventListener('keydown', (event)=>{
     
-   if((event.keyCode === ' ' || event.keyCode==='ArrowRight') &&  document.activeElement == paperPrint) event.preventDefault()
+            if((event.key===' ' || event.key==='ArrowRight') &&  document.activeElement == paperPrint) event.preventDefault()
 
-   if (document.activeElement !== paperPrint) return;
+            if (document.activeElement !== paperPrint) return;
     
-    if (event.key == 'Tab'){
+            if (event.key == 'Tab'){
 
-        event.preventDefault()
+                event.preventDefault()
+                const selectedNote = document.getElementsByClassName('selected')[0]
+                if(!selectedNote) return
 
-        const selectedNote = document.getElementsByClassName('selected')[0]
-
-        if(!selectedNote) return
-
-        const nextNote = event.shiftKey ? getPreviousNote(selectedNote) : getNextNote(selectedNote)
-
-        selectedNote.classList.remove('selected')
-        nextNote.classList.add('selected')
+                const nextNote = event.shiftKey ? getPreviousNote(selectedNote) : getNextNote(selectedNote)
+                selectedNote.classList.remove('selected')
+                nextNote.classList.add('selected')
     }
-   
-    document.getElementsByName(event.key)[0]?.click()
+            document.getElementsByName(event.key)[0]?.click()
 
-    const selected = document.getElementsByClassName("selected");
+            const selected = document.getElementsByClassName("selected");
 
-    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) event.preventDefault()
-    if (event.key == 'ArrowUp' &&  selected)  moveUp()
+            if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) event.preventDefault()
+            if (event.key == 'ArrowUp' &&  selected)  moveUp()
 
-    if (event.key == 'ArrowDown' && selected) moveDown()
+            if (event.key == 'ArrowDown' && selected) moveDown()
     
-    if (event.key == 'ArrowLeft' && selected) moveLeft()
+            if (event.key == 'ArrowLeft' && selected) moveLeft()
 
-    if (event.key == 'ArrowRight' && selected) moveRight()
+            if (event.key == 'ArrowRight' && selected) moveRight()
     
-    if (event.key == "Escape") {
-        document.getElementsByClassName("selected")[0]?.classList.remove("selected")
-        document.getElementsByClassName("textBox-selected")[0]?.classList.remove("textBox-selected")
+            if (event.key == "Escape") {
+                document.getElementsByClassName("selected")[0]?.classList.remove("selected")
+                document.getElementsByClassName("textBox-selected")[0]?.classList.remove("textBox-selected")
     }
 })
 

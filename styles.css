@@ -283,6 +283,10 @@ width: 20px;
    font-family: 'Irmologion';
    }
 
+.newline.selected {
+   border: 2px solid #4a90e2 !important;
+}
+
 .newlineAtStart{
    height: 6pt;
    width: 100%;
@@ -418,6 +422,10 @@ summary:hover{
 text-shadow: -0.5px -0.5px 0 #2782dd, 0.5px -0.5px 0 #2782dd, 0.5px 0.5px 0 #2782dd, -0.5px 0.5px 0 #2782dd;
 }
 
+.white.selected {
+   border: 2px solid #4a90e2 !important;
+}
+
 footer{
    display: flex;
    background-color: var(--header-and-footer-color);
@@ -542,9 +550,10 @@ a:active{
    overflow-wrap: break-word;
 }
 
-.textBox-selected{
-   border: 2px solid #4a90e2;
+.textBox.selected{
+      border: 2px solid #4a90e2 !important;
 }
+
 
 
 
