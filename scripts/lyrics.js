@@ -1,6 +1,8 @@
 import {state} from './state.js'
 import {textInputArea} from './dom.js'
 
+let withAccents
+
 export function addText(){
 
     const textString = textInputArea.value.replaceAll('\n', " ")
@@ -27,7 +29,7 @@ export function getTextFromNeumes(){
 export function removeAccents(){
 
     withAccents = textInputArea.value;
-    removedAccents = withAccents.split('').filter(char => !/['12@~]/.test(char)).join('');
+    let removedAccents = withAccents.split('').filter(char => !/['12@~]/.test(char)).join('');
 
 const characterMap = new Map([
     ['$', '#'],    ['%', '#'],    ['0', 'о'],    ['4', '3'],    ['5', '3'],    ['E', 'е'],    ['H', 'њ'],    ['h', 'ы'],    ['S', 'z'],    ['s', 'z'],    ['Y', 'у'],    ['y', 'у'],    ['A', 'а'],    ['a', 'а'],    ['e', 'е'],    ['|', 'z3'],    ['ѓ', 'а3'],    ['ќ', 'ў'],    ['Ќ', 'Ў'],    ['ћ', 'я'],    ['Ћ', 'Я'],    ['ё', 'э'],    ['±', 'я'],    ['Ё', 'э'],    ['џ', 'o'],    ['Ј', 'І'],    ['ј', 'i3'],    ['j', 'і'],    ['J', 'ї']
@@ -42,8 +44,7 @@ for (const [from, to] of characterMap) {
 
 export function addAccentsBack(){
     console.log('not working now')
-    // textInputArea.value = '';
-    // textInputArea.value = withAccents;
+    textInputArea.value = withAccents;
 }
 
 

@@ -1,14 +1,24 @@
 import {state} from './state.js'
 
-export function addTextBox(){
+export function addTextBox(label='&nbsp;', font=0){
 
-    const textBoxFont = document.getElementById('textBoxFont').value
+    const colour = document.querySelector('input[name="textBoxColour"]:checked')?.value;
     const textBoxFontSize = document.getElementById('textBoxFontSize').value
+    let textBoxFont
+
+    if(font==0){
+        textBoxFont = document.getElementById('textBoxFont').value
+    }
+    else{
+        textBoxFont=font
+    }
+    
+    
     
 
     const textBox=document.createElement('div')
     textBox.classList.add('textBox', 'selected');
-    textBox.innerHTML='&nbsp;'
+    textBox.innerHTML=label
     textBox.setAttribute('onclick', "event.stopPropagation(); ")
     
     textBox.addEventListener('click', function (event) {
@@ -45,12 +55,16 @@ export function addTextBox(){
     }      
     else if (textBoxFont=="CSL"){
         textBox.style.fontFamily = 'Irmologion';
+        console.log("TUKA")
     }    
     
     textBox.style.fontSize = textBoxFontSize + 'pt' 
 
-    if (document.getElementById('textBoxRed').checked){
+    if (colour=='red'){
         textBox.style.color='#ed0000'
+    }
+    else if (colour=="black"){
+        textBox.style.color='#000000'
     }
 
 
