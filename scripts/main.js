@@ -1,4 +1,4 @@
-import { state } from './state.js';
+import { state, save_action_state, undo, redo } from './state.js';
 import { paperContent, paper, paperPrint, textBoxFontSize, textInputArea, neumesimportarea, version } from './dom.js';
 import { addNoteWithText, addNoteNoText, addFtora, addMartiria, addIson, addTemporalNote, makeOxeia, deleteNote, choose, moveDown, moveLeft, moveRight, moveUp, newSpace, newLine, getNextNote, getPreviousNote} from './notes.js'
 import { addText, getTextFromNeumes, removeAccents, addAccentsBack, removePunctuation, copyToClipboard} from './lyrics.js'
@@ -18,6 +18,8 @@ function init(){
     state.countTextNote = 0;
     activeteNoteButtons(' ');
     paperContent.innerHTML=""
+
+    save_action_state()
 }
 
 
@@ -36,6 +38,18 @@ function init(){
 
     document.addEventListener('keydown', (event)=>{
     
+            if(event.ctrlKey && event.key.toLowerCase() == 'z'){
+                event.preventDefault()
+                document.getElementsByName('Undo')[0]?.click()
+                return
+            }
+            if(event.ctrlKey && event.key.toLowerCase() == 'y'){
+                event.preventDefault()
+                document.getElementsByName('Redo')[0]?.click()
+                return
+            }    
+
+
             if((event.key===' ' || event.key==='ArrowRight') &&  document.activeElement == paperPrint) event.preventDefault()
 
             if (document.activeElement !== paperPrint) return;
@@ -66,6 +80,8 @@ function init(){
             if (event.key == "Escape") {
                 document.getElementsByClassName("selected")[0]?.classList.remove("selected")
                 document.getElementsByClassName("textBox-selected")[0]?.classList.remove("textBox-selected")
+
+
     }
 })
 
@@ -109,4 +125,8 @@ window.savePDF = savePDF;
 window.DemoMode = DemoMode;
 window.init = init;
 window.turnOffFooter = turnOffFooter;
+window.save_action_state = save_action_state;
+window.undo = undo;
+window.redo = redo;
+
 

@@ -550,6 +550,10 @@ a:active{
    overflow-wrap: break-word;
 }
 
+.textBox:hover{
+   cursor: pointer;
+}
+
 .textBox.selected{
       border: 2px solid #4a90e2 !important;
 }

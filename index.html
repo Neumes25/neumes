@@ -36,6 +36,11 @@
     <div class="button-container"> <button name="Backspace" onclick="deleteNote()" class='no-border-button'><img src="images/delete.png" class="button-image"></button> <div class="hiddenText" style="transform: translateX(-15%);">Delete Note</div> </div>  
     <div class="button-container"> <button onclick="activeteNoteButtons('textInput')" class="no-border-button" ><img src="images/textInput.png" class="button-image"></button> <div class="hiddenText" style="transform: translateX(-5%);">Add Text</div> </div>
     <div class="button-container"> <button onclick="activeteNoteButtons('pageSetup')" class="no-border-button" ><img src="images/titleInput.png" class="button-image"></button> <div class="hiddenText" style="transform: translateX(-3%);">Page <br> Setup</div> </div>
+
+
+    <div class="button-container"> <button name="Undo" onclick="undo()" class="no-border-button"><img src="images/undo.png" class="button-image"></button> <div class="hiddenText" style="transform: translateX(-15%);">Undo</div> </div>
+    <div class="button-container"> <button name="Redo" onclick="redo()" class="no-border-button"><img src="images/" class="button-image"></button> <div class="hiddenText" style="transform: translateX(-15%);">Redo</div> </div>
+
     <div class="button-container"> <button name="Escape" onclick="activeteNoteButtons('None')" class="no-border-button"><img src="images/close.png" class="button-image"></button> <div class="hiddenText" style="transform: translateX(-15%);">Close Menu</div> </div>
 
     </div>
@@ -169,38 +174,38 @@
        </div>
 
        <div class="TemporalNotesButtons Button-menu">
-        <button name="s" onclick="addTemporalNote('<span class=red>s</span>', 'psaltica')" class=" red oneNoteButton psaltica"><span class="grey-blur">0</span>s</button>
-        <button name="S" onclick="addTemporalNote(`<span style='position: relative; top: 3px;' class=red>S</span>`, 'psaltica')" class="red oneNoteButton psaltica"><span class="grey-blur">!</span><span style="position: relative; top: 3px;">S</span></button>
-        <button name="ss" onclick="addTemporalNote(`<span style='position: relative; top: -2px; left: -2px;' class=red>S</span>`, 'psaltica')" class="red oneNoteButton psaltica"><span class="grey-blur">U</span><span style="position: relative; top: -2px; left: -1px;">S</span></button>
-        <button name="ss" onclick="addTemporalNote(`<span style='position: relative; top: -2px; left: 3px;' class=red>S</span>`, 'psaltica')" class="red oneNoteButton psaltica"><span class="grey-blur">P</span><span style="position: relative; top: -2px; left: 1px;">S</span></button>
-        <button name="x" onclick="addTemporalNote('<span class=red>x</span>', 'psaltica')" class="red oneNoteButton psaltica"><span class="grey-blur">0</span>x</button>
-        <button name="X" onclick="addTemporalNote('<span class=red>X</span>', 'psaltica')" class="red oneNoteButton psaltica"><span class="grey-blur">0</span>X</button>
+        <button name="s" onclick="addTemporalNote('s', 'psaltica', 'red')" class=" red oneNoteButton psaltica"><span class="grey-blur">0</span>s</button>
+        <button name="S" onclick="addTemporalNote('S', 'psaltica', 'red', 3)" class="red oneNoteButton psaltica"><span class="grey-blur">!</span><span style="position: relative; top: 3px;">S</span></button>
+        <button name="ss" onclick="addTemporalNote('S', 'psaltica', 'red', -2, -2)" class="red oneNoteButton psaltica"><span class="grey-blur">U</span><span style="position: relative; top: -2px; left: -1px;">S</span></button>
+        <button name="ss" onclick="addTemporalNote('S', 'psaltica','red', -2, 3)" class="red oneNoteButton psaltica"><span class="grey-blur">P</span><span style="position: relative; top: -2px; left: 1px;">S</span></button>
+        <button name="x" onclick="addTemporalNote('x', 'psaltica', 'red')" class="red oneNoteButton psaltica"><span class="grey-blur">0</span>x</button>
+        <button name="X" onclick="addTemporalNote('X', 'psaltica', 'red')" class="red oneNoteButton psaltica"><span class="grey-blur">0</span>X</button>
 
 
-        <button onclick="addTemporalNote('<span class=red>h</span>', 'special')" class="oneNoteButton psaltica red"><span class="oneNoteButton grey-blur">0</span>h</button>
-        <button onclick="addTemporalNote(`<span style='position: relative; top: -2px; left: -2px;'class=red>H</span>`, 'special')" class="oneNoteButton psaltica red"><span class="grey-blur">U</span><span style="position: relative; top: -2px; left: -1px;;">H</span></button>
+        <button onclick="addTemporalNote('h', 'special', 'red')" class="oneNoteButton psaltica red"><span class="oneNoteButton grey-blur">0</span>h</button>
+        <button onclick="addTemporalNote('H', 'special', 'red', -2, -2)" class="oneNoteButton psaltica red"><span class="grey-blur">U</span><span style="position: relative; top: -2px; left: -1px;;">H</span></button>
         
-        <button onclick="addTemporalNote('<span class=red>d</span>', 'special')" class="oneNoteButton special red"><span class="psaltica grey-blur">0</span>d</button>
-        <button onclick="addTemporalNote('<span class=red>D</span>', 'special')" class="oneNoteButton special red"><span class="psaltica grey-blur">U</span>D</button>
+        <button onclick="addTemporalNote('d', 'special', 'red')" class="oneNoteButton special red"><span class="psaltica grey-blur">0</span>d</button>
+        <button onclick="addTemporalNote('D', 'special', 'red')" class="oneNoteButton special red"><span class="psaltica grey-blur">U</span>D</button>
 
-        <button onclick="addTemporalNote('<span class=red>k</span>', 'special')" class="oneNoteButton special red"><span class="psaltica grey-blur">0</span>k</button>
-        <button onclick="addTemporalNote('<span class=red>K</span>', 'special')" class="oneNoteButton special red"><span class="psaltica grey-blur">U</span>K</button>
-        <button onclick="addTemporalNote('<span class=red>C</span>', 'special')" class="oneNoteButton special red"><span class="psaltica grey-blur">U</span>C</button>
+        <button onclick="addTemporalNote('k', 'special', 'red')" class="oneNoteButton special red"><span class="psaltica grey-blur">0</span>k</button>
+        <button onclick="addTemporalNote('K', 'special', 'red')" class="oneNoteButton special red"><span class="psaltica grey-blur">U</span>K</button>
+        <button onclick="addTemporalNote('C', 'special', 'red')" class="oneNoteButton special red"><span class="psaltica grey-blur">U</span>C</button>
 
-        <button onclick="addTemporalNote('<span class=red>f</span>', 'special')" class="oneNoteButton special red"><span class="psaltica grey-blur">0</span>f</button>
-        <button onclick="addTemporalNote('<span class=red>F</span>', 'special')" class="oneNoteButton special red"><span class="psaltica grey-blur">U</span>F</button>
-        <button onclick="addTemporalNote('<span class=red>b</span>', 'special')" class="oneNoteButton special red"><span class="psaltica grey-blur">0</span>b</button>
-        <button onclick="addTemporalNote('<span class=red>v</span>', 'special')" class="oneNoteButton special red"><span class="psaltica grey-blur">0</span>v</button>
-        <button onclick="addTemporalNote('<span class=red>V</span>', 'special')" class="oneNoteButton special red"><span class="psaltica grey-blur">U</span>V</button>
+        <button onclick="addTemporalNote('f', 'special', 'red')" class="oneNoteButton special red"><span class="psaltica grey-blur">0</span>f</button>
+        <button onclick="addTemporalNote('F', 'special', 'red')" class="oneNoteButton special red"><span class="psaltica grey-blur">U</span>F</button>
+        <button onclick="addTemporalNote('b', 'special', 'red')" class="oneNoteButton special red"><span class="psaltica grey-blur">0</span>b</button>
+        <button onclick="addTemporalNote('v', 'special', 'red')" class="oneNoteButton special red"><span class="psaltica grey-blur">0</span>v</button>
+        <button onclick="addTemporalNote('V', 'special', 'red')" class="oneNoteButton special red"><span class="psaltica grey-blur">U</span>V</button>
 
 
-        <button name="g" onclick="addTemporalNote('<span class=red>g</span>', 'psaltica')" class="oneNoteButton psaltica red"><span class="grey-blur">0</span>g</button>
-        <button name="G" onclick="addTemporalNote('<span class=red>G</span>', 'psaltica')" class="oneNoteButton psaltica red"><span class="grey-blur">0</span>G</button>
-        <button onclick="addTemporalNote('<span class=red>J</span>', 'special')" class="oneNoteButton special red"><span class="grey-blur psaltica">0</span>J</button>
+        <button name="g" onclick="addTemporalNote('g', 'psaltica', 'red')" class="oneNoteButton psaltica red"><span class="grey-blur">0</span>g</button>
+        <button name="G" onclick="addTemporalNote('G', 'psaltica', 'red')" class="oneNoteButton psaltica red"><span class="grey-blur">0</span>G</button>
+        <button onclick="addTemporalNote('J', 'special', 'red')" class="oneNoteButton special red"><span class="grey-blur psaltica">0</span>J</button>
 
         <button name="a" onclick="addTemporalNote('a', 'psaltica')" class="oneNoteButton psaltica"><span class="grey-blur">0</span>a</button>
         <button name="A" onclick="addTemporalNote('A', 'psaltica')" class="oneNoteButton psaltica"><span class="grey-blur">!</span>A</button>
-        <button name="A" onclick="addTemporalNote(`<span style='position: relative; left: -18px;'>A</span>`, 'psaltica')" class="oneNoteButton psaltica"><span class="grey-blur">4</span><span style='position: relative; left: -13px;'>A</span></button>
+        <button name="A" onclick="addTemporalNote('A', 'psaltica', 'black', 0, -18)" class="oneNoteButton psaltica"><span class="grey-blur">4</span><span style='position: relative; left: -13px;'>A</span></button>
         <button name="z" onclick="addTemporalNote('z', 'psaltica')" class="oneNoteButton psaltica"><span class="grey-blur">0</span>z</button>
         <button name="Z" onclick="addTemporalNote('Z', 'psaltica')" class="oneNoteButton psaltica"><span class="grey-blur">0</span>Z</button>
 
@@ -213,11 +218,11 @@
         <button onclick="addTemporalNote(';', 'special')" class="oneNoteButton special"><span class="psaltica grey-blur">0</span>;</button>
         <button onclick="addTemporalNote(':', 'special')" class="oneNoteButton special"><span class="psaltica grey-blur">!</span>:</button>
 
-        <button onclick="addTemporalNote(`<span style='position: relative; top: 13px;'>:</span>`, 'psaltica')" class="oneNoteButton psaltica"><span class="grey-blur special">O</span><span style="position: relative; top: 8px;">:</span></button>
-        <button onclick="addTemporalNote(`<span style='position: relative; top: 9px;'>:</span>`, 'psaltica')" class="oneNoteButton psaltica"><span class="grey-blur special">P</span><span style="position: relative; top: 6px;">:</span></button>
+        <button onclick="addTemporalNote(':', 'psaltica', 'black', 13, 0)" class="oneNoteButton psaltica"><span class="grey-blur special">O</span><span style="position: relative; top: 8px;">:</span></button>
+        <button onclick="addTemporalNote(':', 'psaltica', 'black', 9, 0)" class="oneNoteButton psaltica"><span class="grey-blur special">P</span><span style="position: relative; top: 6px;">:</span></button>
 
-        <button onclick="addTemporalNote(`<span style='position: relative; top: 19px; left: 1px;' class='red'>S</span>`, 'psaltica')" class="oneNoteButton psaltica"><span class="grey-blur special">O</span><span class='red' style="position: relative; top: 12px; left: 1px;">S</span></button>
-        <button onclick="addTemporalNote(`<span style='position: relative; top: 7px;  left: -2px;' class='red'>S</span>`, 'psaltica')" class="oneNoteButton psaltica"><span class="grey-blur special">P</span><span class='red' style="position: relative; top: 6px; left: -1px;">S</span></button>
+        <button onclick="addTemporalNote('S', 'psaltica','red', 19, 1)" class="oneNoteButton psaltica"><span class="grey-blur special">O</span><span class='red' style="position: relative; top: 12px; left: 1px;">S</span></button>
+        <button onclick="addTemporalNote('S', 'psaltica','red', 7, -2)" class="oneNoteButton psaltica"><span class="grey-blur special">P</span><span class='red' style="position: relative; top: 6px; left: -1px;">S</span></button>
 
         <br><br>
 
@@ -226,21 +231,21 @@
         <button name="}" onclick="addTemporalNote('}', 'psaltica')" class="oneNoteButton psaltica"><span class="grey-blur">!</span>}</button>
         <button name="{" onclick="addTemporalNote('{', 'psaltica')" class="oneNoteButton psaltica"><span class="grey-blur">0</span>{</button>
 
-        <button name="d" onclick="addTemporalNote(`<span class=red>d</span>`, 'psaltica')" class="oneNoteButton psaltica red"><span class="grey-blur">0</span>d</button>
-        <button name="D" onclick='addTemporalNote(`<span class=red>D</span>`, "psaltica")' class="oneNoteButton psaltica red"><span class="grey-blur">U</span>D</button>
-        <button name="f" onclick="addTemporalNote('<span class=red>f</span>', 'psaltica')" class="oneNoteButton psaltica red"><span class="grey-blur">0</span>f</button>
-        <button name="F" onclick="addTemporalNote('<span class=red>F</span>', 'psaltica')" class="oneNoteButton psaltica red"><span class="grey-blur">U</span>F</button>    
+        <button name="d" onclick="addTemporalNote('d', 'psaltica', 'red')" class="oneNoteButton psaltica red"><span class="grey-blur">0</span>d</button>
+        <button name="D" onclick="addTemporalNote('D', 'psaltica', 'red')" class="oneNoteButton psaltica red"><span class="grey-blur">U</span>D</button>
+        <button name="f" onclick="addTemporalNote('f', 'psaltica', 'red')" class="oneNoteButton psaltica red"><span class="grey-blur">0</span>f</button>
+        <button name="F" onclick="addTemporalNote('F', 'psaltica', 'red')" class="oneNoteButton psaltica red"><span class="grey-blur">U</span>F</button>    
 
         <button onclick="addIson(':', 'special2')" class="twoNoteButton psaltica"><span class="grey-blur">00</span><span class="special2">:</span></button>
         <button onclick='addIson(`"`, "special2")' class="twoNoteButton psaltica"><span class="grey-blur">00</span><span class="special2">"</span></button>
         <button onclick="addIson(';', 'special2')" class="twoNoteButton psaltica"><span class="grey-blur">00</span><span class="special2">;</span></button>
         <button onclick="addIson(`'`, 'special2')" class="twoNoteButton psaltica"><span class="grey-blur">00</span><span class="special2">'</span></button>
-        <button onclick="addIson('}', 'special2')" class="twoNoteButton psaltica"><span class="grey-blur">00</span><span class="special2">}</span></button>
-        <button onclick='addIson(`\\`, "special2")' class="twoNoteButton psaltica"><span class="grey-blur">00</span><span class="special2">\</span></button>
+        <button onclick="addTemporalNote('}', 'special2', 'black')" class="twoNoteButton psaltica"><span class="grey-blur">00</span><span class="special2">}</span></button>
+        <button onclick='addTemporalNote(`\\`, "special2")' class="twoNoteButton psaltica"><span class="grey-blur">00</span><span class="special2">\</span></button>
         <button onclick='addTemporalNote(`z`, "special2")' class="oneNoteButton psaltica"><span class="grey-blur">0</span><span class="special2">z</span></button>
 
         <button onclick='addTemporalNote(`[`, "psaltica")' class="twoNoteButton  psaltica"><span class="grey-blur">00</span><span class="psaltica">[</span></button>
-        <button onclick='addTemporalNote(`]`, "psaltica")' class="oneNoteButton psaltica"><span class="grey-blur">0</span><span class="psaltica red">]</span></button>
+        <button onclick='addTemporalNote(`]`, "psaltica", "red")' class="oneNoteButton psaltica"><span class="grey-blur">0</span><span class="psaltica red">]</span></button>
 
 
         <button onclick="addTemporalNote('l', 'special')" class="oneNoteButton special"><span class="grey-blur psaltica ">0</span>l</button>
@@ -248,7 +253,7 @@
         <button onclick="addTemporalNote(`'`, 'special')" class="oneNoteButton special"><span class="grey-blur psaltica ">0</span>'</button>
         <button onclick='addTemporalNote(`"`, "special")' class="oneNoteButton special"><span class="grey-blur psaltica ">0</span>"</button>
 
-        <button onclick="addTemporalNote(']/', 'oxeia')" class="twoNoteButton oxeia"><span class="psaltica grey-blur">1aP</span><span class=red>]</span>/ </button>
+        <button onclick="addTemporalNote(']/', 'oxeia', 'red')" class="twoNoteButton oxeia"><span class="psaltica grey-blur">1aP</span><span class=red>]</span>/ </button>
 
         <button onclick="addTemporalNote('p', 'oxeia')" class="oneNoteButton oxeia">p</button>
         <button onclick="addTemporalNote('+', 'oxeia')" class="twoNoteButton  oxeia"><span class="grey-blur">1</span>+</button>
@@ -261,14 +266,14 @@
         <button onclick="addTemporalNote('z', 'oxeia')" class="oneNoteButton oxeia"><span class="grey-blur">1</span>z</button>
         <button onclick="addTemporalNote('Z', 'oxeia')" class="oneNoteButton oxeia"><span class="grey-blur">1</span>Z</button>
 
-        <button onclick="addTemporalNote('<span class=red>v</span>', 'oxeia')" class="oneNoteButton oxeia red"><span class="grey-blur">1</span>v</button>
-        <button onclick="addTemporalNote('<span class=red>b</span>', 'oxeia')" class="oneNoteButton oxeia red"><span class="grey-blur">1</span>b</button>
-        <button onclick="addTemporalNote('<span class=red>,</span>', 'oxeia')" class="oneNoteButton oxeia red"><span class="psaltica grey-blur">1'</span>,</button>
-        <button onclick="addTemporalNote('<span class=red>|</span>', 'oxeia')" class="oneNoteButton oxeia red"><span class="psaltica grey-blur">!</span>|</button>
-        <button onclick="addTemporalNote('<span class=red>}</span>', 'oxeia')" class="twoNoteButton oneNoteButton oxeia red"><span class="psaltica grey-blur">00</span>}</button>
-        <button onclick="addTemporalNote('<span class=red>?</span>', 'oxeia')" class="oneNoteButton oxeia red"><span class="grey-blur">1</span>?</button>
-        <button onclick="addTemporalNote('<span class=red>.</span>', 'oxeia')" class="oneNoteButton oxeia red"><span class="psaltica grey-blur">0</span>.</button>
-        <button onclick="addTemporalNote('<span class=red>e</span>', 'oxeia')" class="twoNoteButton oxeia red"><span class="psaltica grey-blur">!</span>e<span class="psaltica grey-blur">0</span></button>
+        <button onclick="addTemporalNote('v', 'oxeia', 'red')" class="oneNoteButton oxeia red"><span class="grey-blur">1</span>v</button>
+        <button onclick="addTemporalNote('b', 'oxeia', 'red')" class="oneNoteButton oxeia red"><span class="grey-blur">1</span>b</button>
+        <button onclick="addTemporalNote(',', 'oxeia', 'red')" class="oneNoteButton oxeia red"><span class="psaltica grey-blur">1'</span>,</button>
+        <button onclick="addTemporalNote('|', 'oxeia', 'red')" class="oneNoteButton oxeia red"><span class="psaltica grey-blur">!</span>|</button>
+        <button onclick="addTemporalNote('}', 'oxeia', 'red')" class="twoNoteButton oneNoteButton oxeia red"><span class="psaltica grey-blur">00</span>}</button>
+        <button onclick="addTemporalNote('?', 'oxeia', 'red')" class="oneNoteButton oxeia red"><span class="grey-blur">1</span>?</button>
+        <button onclick="addTemporalNote('.', 'oxeia', 'red')" class="oneNoteButton oxeia red"><span class="psaltica grey-blur">0</span>.</button>
+        <button onclick="addTemporalNote('e', 'oxeia', 'red')" class="twoNoteButton oxeia red"><span class="psaltica grey-blur">!</span>e<span class="psaltica grey-blur">0</span></button>
 
 
        </div>
@@ -376,143 +381,143 @@
     
         <div class="FtoraButtons Button-menu">
 
-        <button onclick="addFtora('<span class=red>=</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>=</button>
-        <button onclick="addFtora('<span class=red>+</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>+</button>
+        <button onclick="addFtora('=')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>=</button>
+        <button onclick="addFtora('+')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>+</button>
 
-        <button onclick="addFtora('<span class=red>]</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>]</button>
-        <button onclick="addFtora('<span class=red>}</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>}</button>
+        <button onclick="addFtora(']')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>]</button>
+        <button onclick="addFtora('}')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>}</button>
 
         
-        <button onclick="addFtora('<span class=red>;</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>;</button>
-        <button onclick="addFtora(`<span  style='position: relative; right: -8px;' class=red>;</span>`)" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span><span style="position: relative; right: -8px;">;</span></button>
+        <button onclick="addFtora(';')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>;</button>
+        <button onclick="addFtora(';', -8)" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span><span style="position: relative; right: -8px;">;</span></button>
 
-        <button onclick="addFtora('<span style=`possition: relative` class=red>+</span>', 'special2')" class="oneNoteButton special2 red"><span class="psaltica grey-blur">0</span>+</button>   <!-- -->
-        <button onclick="addFtora('<span style=`possition: relative` class=red>=</span>', 'special2')" class="oneNoteButton special2 red"><span class="psaltica grey-blur">0</span>=</button>   <!-- -->
-        
-        <br>
- 
-        <button onclick="addFtora('<span class=red>-</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>-</button>
-        <button onclick="addFtora('<span class=red>_</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>_</button>
-        
-        <button onclick="addFtora('<span class=red>[</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>[</button>
-        <button onclick="addFtora('<span class=red>{</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>{</button>
-
-
-        <button onclick="addFtora(`<span class=red>'</span>`)" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>'</button>
-        <button onclick='addFtora(`<span class=red>"</span>`)' class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>"</button>
-        
+        <button onclick="addFtora('+', 'special2')" class="oneNoteButton special2 red"><span class="psaltica grey-blur">0</span>+</button>   <!-- -->
+        <button onclick="addFtora('=', 'special2', 0, 0)" class="oneNoteButton special2 red"><span class="psaltica grey-blur">0</span>=</button>   <!-- -->
         
         <br>
  
-        <button onclick="addFtora('<span class=red>d</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>d</button>
-        <button onclick="addFtora('<span class=red>D</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>D</button>     
-        <button onclick="addFtora('<span class=red>z</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>z</button>
-        <button onclick="addFtora('<span class=red>Z</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>Z</button>
+        <button onclick="addFtora('-')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>-</button>
+        <button onclick="addFtora('_')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>_</button>
+        
+        <button onclick="addFtora('[')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>[</button>
+        <button onclick="addFtora('{')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>{</button>
+
+
+        <button onclick="addFtora(`'`)" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>'</button>
+        <button onclick='addFtora(`"`)' class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>"</button>
+        
+        
+        <br>
+ 
+        <button onclick="addFtora('d')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>d</button>
+        <button onclick="addFtora('D')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>D</button>     
+        <button onclick="addFtora('z')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>z</button>
+        <button onclick="addFtora('Z')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>Z</button>
  
         <br>
  
-        <button onclick="addFtora('<span class=red>f</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>f</button>
-        <button onclick="addFtora('<span class=red>F</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>F</button>
-        <button onclick="addFtora('<span class=red>a</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>a</button>
-        <button onclick="addFtora('<span class=red>A</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>A</button>
+        <button onclick="addFtora('f')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>f</button>
+        <button onclick="addFtora('F')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>F</button>
+        <button onclick="addFtora('a')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>a</button>
+        <button onclick="addFtora('A')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>A</button>
  
         <br>
  
-        <button onclick="addFtora('<span class=red>g</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>g</button>
-        <button onclick="addFtora('<span class=red>G</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>G</button>
-        <button onclick="addFtora('<span class=red>l</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>l</button>
-        <button onclick="addFtora('<span class=red>L</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>L</button>
+        <button onclick="addFtora('g')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>g</button>
+        <button onclick="addFtora('G')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>G</button>
+        <button onclick="addFtora('l')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>l</button>
+        <button onclick="addFtora('L')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>L</button>
  
         <br>
  
-        <button onclick="addFtora('<span class=red>j</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>j</button>
-        <button onclick="addFtora('<span class=red>J</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>J</button>
-        <button onclick="addFtora('<span class=red>s</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>s</button>
-        <button onclick="addFtora('<span class=red>S</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>S</button>
+        <button onclick="addFtora('j')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>j</button>
+        <button onclick="addFtora('J')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>J</button>
+        <button onclick="addFtora('s')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>s</button>
+        <button onclick="addFtora('S')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>S</button>
  
         <br>
  
-        <button onclick="addFtora('<span class=red>k</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>k</button>
-        <button onclick="addFtora('<span class=red>K</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>K</button>
-        <button onclick="addFtora('<span class=red>x</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>x</button>
-        <button onclick="addFtora('<span class=red>X</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>X</button>
+        <button onclick="addFtora('k')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>k</button>
+        <button onclick="addFtora('K')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>K</button>
+        <button onclick="addFtora('x')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>x</button>
+        <button onclick="addFtora('X')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>X</button>
  
         <br>
  
-        <button onclick="addFtora('<span class=red>7</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>7</button>
-        <button onclick="addFtora('<span class=red>&</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>&</button>
-        <button onclick="addFtora('<span class=red>u</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>u</button>
-        <button onclick="addFtora('<span class=red>U</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>U</button>
+        <button onclick="addFtora('7')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>7</button>
+        <button onclick="addFtora('&')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>&</button>
+        <button onclick="addFtora('u')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>u</button>
+        <button onclick="addFtora('U')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>U</button>
  
         <br>
  
-        <button onclick="addFtora('<span class=red>2</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>2</button>
-        <button onclick="addFtora('<span class=red>@</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>@</button>
-        <button onclick="addFtora('<span class=red>w</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>w</button>
-        <button onclick="addFtora('<span class=red>W</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>W</button>
+        <button onclick="addFtora('2')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>2</button>
+        <button onclick="addFtora('@')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>@</button>
+        <button onclick="addFtora('w')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>w</button>
+        <button onclick="addFtora('W')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>W</button>
  
         <br>
  
-        <button onclick="addFtora('<span class=red>4</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>4</button>
-        <button onclick="addFtora('<span class=red>$</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>$</button>
-        <button onclick="addFtora('<span class=red>r</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>r</button>
-        <button onclick="addFtora('<span class=red>R</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>R</button>
+        <button onclick="addFtora('4')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>4</button>
+        <button onclick="addFtora('$')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>$</button>
+        <button onclick="addFtora('r')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>r</button>
+        <button onclick="addFtora('R')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>R</button>
  
         <br>
  
-        <button onclick="addFtora('<span class=red>1</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>1</button>
-        <button onclick="addFtora('<span class=red>!</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>!</button>
-        <button onclick="addFtora('<span class=red>q</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>q</button>
-        <button onclick="addFtora('<span class=red>Q</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>Q</button>
+        <button onclick="addFtora('1')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>1</button>
+        <button onclick="addFtora('!')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>!</button>
+        <button onclick="addFtora('q')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>q</button>
+        <button onclick="addFtora('Q')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>Q</button>
  
         <br>
  
-        <button onclick="addFtora('<span class=red>6</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>6</button>
-        <button onclick="addFtora('<span class=red>^</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>^</button>
-        <button onclick="addFtora('<span class=red>y</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>y</button>
-        <button onclick="addFtora('<span class=red>Y</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>Y</button>
+        <button onclick="addFtora('6')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>6</button>
+        <button onclick="addFtora('^')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>^</button>
+        <button onclick="addFtora('y')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>y</button>
+        <button onclick="addFtora('Y')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>Y</button>
  
         <br>
  
-        <button onclick="addFtora('<span class=red>5</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>5</button>
-        <button onclick="addFtora('<span class=red>%</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>%</button>
-        <button onclick="addFtora('<span class=red>t</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>t</button>
-        <button onclick="addFtora('<span class=red>T</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>T</button>
+        <button onclick="addFtora('5')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>5</button>
+        <button onclick="addFtora('%')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>%</button>
+        <button onclick="addFtora('t')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>t</button>
+        <button onclick="addFtora('T')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>T</button>
  
         <br>
  
-        <button onclick="addFtora('<span class=red>0</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>0</button>
-        <button onclick="addFtora('<span class=red>)</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>)</button>
-        <button onclick="addFtora('<span class=red>p</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>p</button>
-        <button onclick="addFtora('<span class=red>P</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>P</button>
+        <button onclick="addFtora('0')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>0</button>
+        <button onclick="addFtora(')')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>)</button>
+        <button onclick="addFtora('p')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>p</button>
+        <button onclick="addFtora('P')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>P</button>
  
         <br>
  
-        <button onclick="addFtora('<span class=red>3</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>3</button>
-        <button onclick="addFtora('<span class=red>#</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>#</button>
-        <button onclick="addFtora('<span class=red>e</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>e</button>
-        <button onclick="addFtora('<span class=red>E</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>E</button>
+        <button onclick="addFtora('3')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>3</button>
+        <button onclick="addFtora('#')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>#</button>
+        <button onclick="addFtora('e')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>e</button>
+        <button onclick="addFtora('E')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>E</button>
  
         <br>
  
-        <button onclick="addFtora('<span class=red>9</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>9</button>
-        <button onclick="addFtora('<span class=red>(</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>(</button>
-        <button onclick="addFtora('<span class=red>o</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>o</button>
-        <button onclick="addFtora('<span class=red>O</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>O</button>
+        <button onclick="addFtora('9')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>9</button>
+        <button onclick="addFtora('(')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>(</button>
+        <button onclick="addFtora('o')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>o</button>
+        <button onclick="addFtora('O')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>O</button>
  
         <br>
  
-        <button onclick="addFtora(`<span style='position: relative; right: 10px;' class=red>*</span>`)" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span><span style="position: relative; right: 10px;">*</span></button>  
-        <button onclick="addFtora('<span class=red>*</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>*</button>
-        <button onclick="addFtora('<span class=red>i</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>i</button>
-        <button onclick="addFtora('<span class=red>I</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>I</button>
+        <button onclick="addFtora('*', 10)" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span><span style="position: relative; right: 10px;">*</span></button>  
+        <button onclick="addFtora('*')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>*</button>
+        <button onclick="addFtora('i')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>i</button>
+        <button onclick="addFtora('I')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>I</button>
  
         <br>
  
-        <button onclick="addFtora('<span class=red>`</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>`</button>
-        <button onclick="addFtora('<span class=red>~</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>~</button>
-        <button onclick="addFtora('<span class=red>h</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>h</button>
-        <button onclick="addFtora('<span class=red>H</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>H</button>
+        <button onclick="addFtora('`')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>`</button>
+        <button onclick="addFtora('~')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>~</button>
+        <button onclick="addFtora('h')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>h</button>
+        <button onclick="addFtora('H')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">!</span>H</button>
  
   
         </div>
@@ -525,7 +530,7 @@
         <button name="J" onclick="addIson('`')" class="oneNoteButton special2 red"><span class="grey-blur psaltica">!</span>`</button>
         <button name="h" onclick="addIson('!')" class="oneNoteButton special2 red"><span class="grey-blur psaltica">0</span>!</button>
         <button name="H" onclick="addIson('1')" class="oneNoteButton special2 red"><span class="grey-blur psaltica">!</span>1</button>
-        <button name="." onclick="addIson(`<span style='position: relative; right: 8px;'>.</span>`)" class="oneNoteButton special2 red"><span class="grey-blur psaltica">0</span><span style="position: relative; right: 8px;">></span></button>
+        <button name="." onclick="addIson('.', 0, -8)" class="oneNoteButton special2 red"><span class="grey-blur psaltica">0</span><span style="position: relative; right: 8px;">.</span></button>
         <button name=">" onclick="addIson('.')" class="oneNoteButton special2 red"><span class="grey-blur psaltica">!</span>.</button>
         <button name="c" onclick="addIson('C')" class="oneNoteButton special2 red"><span class="grey-blur psaltica">0</span>C</button>
         <button name="C" onclick="addIson('c')" class="oneNoteButton special2 red"><span class="grey-blur psaltica">!</span>c</button>
@@ -534,7 +539,7 @@
         <button name="b" onclick="addIson('B')" class="oneNoteButton special2 red"><span class="grey-blur psaltica">0</span>B</button>
         <button name="B" onclick="addIson('b')" class="oneNoteButton special2 red"><span class="grey-blur psaltica">!</span>b</button>
         <button name="n" onclick="addIson('N')" class="oneNoteButton special2 red"><span class="grey-blur psaltica">0</span>N</button>
-        <button name="N" onclick="addIson(`<span style='position: relative; right: -8px;'>N</span>`)" class="oneNoteButton special2 red"><span class="grey-blur psaltica">!</span><span style="position: relative; right: -8px;">N</span></button>
+        <button name="N" onclick="addIson('N', 0, -8)" class="oneNoteButton special2 red"><span class="grey-blur psaltica">!</span><span style="position: relative; right: -8px;">N</span></button>
         <button name="m" onclick="addIson('M')" class="oneNoteButton special2 red"><span class="grey-blur psaltica">0</span>M</button>
         <button name="M" onclick="addIson('m')" class="oneNoteButton special2 red"><span class="grey-blur psaltica">!</span>m</button>
         <button name="," onclick="addIson('<')" class="oneNoteButton special2 red"><span class="grey-blur psaltica">0</span><</button>
@@ -546,33 +551,33 @@
         <br><br>
 
 
-        <button onclick="addFtora('<span class=red>c</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>c</button>
-        <button onclick="addFtora('<span class=red>C</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>C</button>
-        <button onclick="addFtora('<span class=red>v</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>v</button>
-        <button onclick="addFtora('<span class=red>V</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>V</button>
-        <button onclick="addFtora('<span class=red>?</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>?</button>
-        <button onclick="addFtora('<span class=red>b</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>b</button>
-        <button onclick="addFtora('<span class=red>B</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>B</button>
-        <button onclick="addFtora('<span class=red>n</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>n</button>
-        <button onclick="addFtora('<span class=red>N</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>N</button>
-        <button onclick="addFtora('<span class=red>m</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>m</button>
-        <button onclick="addFtora('<span class=red>M</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>M</button>
-        <button onclick="addFtora('<span class=red>/</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>/</button>
-        <button onclick="addFtora('<span class=red>,</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>,</button>
-        <button onclick="addFtora('<span class=red><</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span><</button>
-        <button onclick="addFtora('<span class=red>.</span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>.</button>
-        <button onclick="addFtora('<span class=red>></span>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>></button>
+        <button onclick="addFtora('c')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>c</button>
+        <button onclick="addFtora('C')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>C</button>
+        <button onclick="addFtora('v')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>v</button>
+        <button onclick="addFtora('V')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>V</button>
+        <button onclick="addFtora('?')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>?</button>
+        <button onclick="addFtora('b')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>b</button>
+        <button onclick="addFtora('B')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>B</button>
+        <button onclick="addFtora('n')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>n</button>
+        <button onclick="addFtora('N')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>N</button>
+        <button onclick="addFtora('m')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>m</button>
+        <button onclick="addFtora('M')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>M</button>
+        <button onclick="addFtora('/')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>/</button>
+        <button onclick="addFtora(',')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>,</button>
+        <button onclick="addFtora('<')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span><</button>
+        <button onclick="addFtora('.')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>.</button>
+        <button onclick="addFtora('>')" class="oneNoteButton ftora red"><span class="psaltica grey-blur">0</span>></button>
 
 
         <br><br>
 
-        <button onclick="addFtora('<span class=red>2</span>', 'special2')" class="oneNoteButton special2"><span class="psaltica grey-blur">0</span>2</button>
-        <button onclick="addFtora('<span class=red>3</span>', 'special2')" class="oneNoteButton special2"><span class="psaltica grey-blur">0</span>3</button>
-        <button onclick="addFtora('<span class=red>4</span>', 'special2')" class="oneNoteButton special2"><span class="psaltica grey-blur">0</span>4</button>
-        <button onclick="addFtora('<span class=red>5</span>', 'special2')" class="oneNoteButton special2"><span class="psaltica grey-blur">0</span>5</button>
-        <button onclick="addFtora('<span class=red>6</span>', 'special2')" class="oneNoteButton special2"><span class="psaltica grey-blur">0</span>6</button>
-        <button onclick="addFtora('<span class=red>7</span>', 'special2')" class="oneNoteButton special2"><span class="psaltica grey-blur">0</span>7</button>
-        <button onclick="addFtora('<span class=red>8</span>', 'special2')" class="oneNoteButton special2"><span class="psaltica grey-blur">0</span>8</button>
+        <button onclick="addFtora('2', 'special2')" class="oneNoteButton special2"><span class="psaltica grey-blur">0</span>2</button>
+        <button onclick="addFtora('3', 'special2')" class="oneNoteButton special2"><span class="psaltica grey-blur">0</span>3</button>
+        <button onclick="addFtora('4', 'special2')" class="oneNoteButton special2"><span class="psaltica grey-blur">0</span>4</button>
+        <button onclick="addFtora('5', 'special2')" class="oneNoteButton special2"><span class="psaltica grey-blur">0</span>5</button>
+        <button onclick="addFtora('6', 'special2')" class="oneNoteButton special2"><span class="psaltica grey-blur">0</span>6</button>
+        <button onclick="addFtora('7', 'special2')" class="oneNoteButton special2"><span class="psaltica grey-blur">0</span>7</button>
+        <button onclick="addFtora('8', 'special2')" class="oneNoteButton special2"><span class="psaltica grey-blur">0</span>8</button>
 
         <button name="~" onclick="addNoteNoText('J', 'psaltica')"   class="oneNoteButton psaltica">J</button>
         <button name="~" onclick="addNoteNoText('j', 'psaltica')"   class="oneNoteButton psaltica">j</button>
@@ -717,7 +722,7 @@
           <br> <button onclick="addTextBox('И# нhнэ:', 'CSL')" style="font-family: Irmologion;">И# нhнэ:</button>
           <br> <button onclick="addTextBox('Стjхъ:', 'CSL')" style="font-family: Irmologion;">Стjхъ:</button>
           <br> <button onclick="addTextBox('Пёснь №.', 'CSL')" style="font-family: Irmologion;">Пёснь №.</button>
-          <br> <button onclick="addTextBox('Пёснь B7.', 'CSL')" style="font-family: Irmologion;">Пёснь B7.</button>
+          <br> <button onclick="addTextBox('Пёснь в7.', 'CSL')" style="font-family: Irmologion;">Пёснь в7.</button>
           <br> <button onclick="addTextBox('Пёснь G.', 'CSL')" style="font-family: Irmologion;">Пёснь G.</button>
           <br> <button onclick="addTextBox('Пёснь д7.', 'CSL')" style="font-family: Irmologion;">Пёснь д7.</button>
           <br> <button onclick="addTextBox('Пёснь є7.', 'CSL')" style="font-family: Irmologion;">Пёснь є7.</button>
@@ -730,6 +735,7 @@
           <br> <button onclick="addTextBox('Двaжды.', 'CSL')" style="font-family: Irmologion;">Двaжды.</button>
           <br> <button onclick="addTextBox('три1жды', 'CSL')" style="font-family: Irmologion;">три1жды</button>
           <br> <button onclick="addTextBox('Поd:', 'CSL')" style="font-family: Irmologion;">Поd:</button>
+          <br> <button onclick="addTextBox('коне1ц:', 'CSL')" style="font-family: Irmologion;">коне1ц:</button>
           <br> 
 
           </details>

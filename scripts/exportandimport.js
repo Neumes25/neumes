@@ -105,6 +105,8 @@ export function importNeumes(){
     paperContent.innerHTML = neumesimportarea.value
 
     addTextboxIDs()
+
+    save_action_state()
 }
 
 export async function readUpload(){

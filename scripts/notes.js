@@ -1,4 +1,4 @@
-import {state} from './state.js'
+import {state, undo, redo, save_action_state} from './state.js'
 
 export function addTextboxIDs(){
     const textboxes=document.querySelectorAll('.text')
@@ -29,6 +29,8 @@ export function addNoteWithText(note, font){
             paperContent.appendChild(newNote)   
         }
     addTextboxIDs()
+
+    save_action_state()
 }
 
 export function addNoteNoText(note, font){
@@ -46,15 +48,22 @@ export function addNoteNoText(note, font){
         else {
            paperContent.appendChild(newNote)   
         }  
-    addTextboxIDs()    
+    addTextboxIDs()
+    save_action_state()    
 }
 
 
-export function addIson(note){
+export function addIson(note, top=0, left=0){
     
     const newNote = document.createElement('div')
     newNote.innerHTML=note
     newNote.classList.add('special2', 'note', 'red', 'ison')
+
+        if (top!==0 || left !==0){
+           newNote.style.position='relative'
+           newNote.style.top=`${top}px`;
+           newNote.style.left=`${left}px`;
+    }
 
       
     const selected = document.querySelector('.note.selected')
@@ -64,7 +73,8 @@ export function addIson(note){
         else {
            paperContent.appendChild(newNote)   
         }  
-    addTextboxIDs()    
+    addTextboxIDs()
+    save_action_state()    
 }
 
 
@@ -81,11 +91,12 @@ export function addMartiria(note, font){
         else {
            paperContent.appendChild(newMartiria)   
         }  
-    addTextboxIDs()       
+    addTextboxIDs()
+    save_action_state()       
 }
 
 
-export function addTemporalNote(note, font){
+export function addTemporalNote(note, font, colour='black', top=0, left=0){
 
     const selected = document.querySelector('.note.selected')
     let parentNote
@@ -100,12 +111,21 @@ export function addTemporalNote(note, font){
     newNote.innerHTML=note
     newNote.classList.add(font)
     newNote.classList.add('note')
-    
+    if (colour=='red'){
+        newNote.classList.add('red')
+    }
+    if (top!==0 || left !==0){
+        newNote.style.position='relative'
+        newNote.style.top=`${top}px`;
+        newNote.style.left=`${left}px`;
+    }
+
     parentNote.insertBefore(newNote, parentNote.lastElementChild)
+    save_action_state()
 }
 
 
-export function addFtora(note, font='ftora'){
+export function addFtora(note, font='ftora', top=0, left=0){
 
     const selected = document.querySelector('.note.selected')
     let parentNote
@@ -120,8 +140,16 @@ export function addFtora(note, font='ftora'){
         const newNote = document.createElement('span')
         newNote.innerHTML=note
         newNote.classList.add(font)
+        newNote.classList.add('red')
+     
+        if (top!==0 || left !==0){
+            newNote.style.position='relative'
+            newNote.style.top=`${top}px`;
+            newNote.style.left=`${left}px`;
+    }
                 
-        parentNote.insertBefore(newNote, parentNote.lastChild)       
+        parentNote.insertBefore(newNote, parentNote.lastChild)
+        save_action_state()       
 }
 
 export function makeOxeia(){
@@ -172,12 +200,15 @@ export function makeOxeia(){
     note.classList.replace("oxeia", font);
     note.firstChild.textContent = character;
     }
+
+    save_action_state()
 }
 
 export function deleteNote(){
 
-    document.querySelector(':is(.note, .white, .newline, .textBox).selected')?.remove()
+    document.querySelector(':is(.note, .white, .newline, .textBox, .ftora).selected')?.remove()
     addTextboxIDs()
+    save_action_state()
 }
 
 export function choose(elements){
@@ -231,6 +262,7 @@ export function newSpace(){
         else {
             paperContent.appendChild(whiteSpace)   
         }
+    save_action_state()    
 }
 
 export function newLine(){
@@ -245,6 +277,7 @@ export function newLine(){
         else {
             paperContent.appendChild(line)   
         }
+    save_action_state()    
 }
 
 export function getNextNote(note){

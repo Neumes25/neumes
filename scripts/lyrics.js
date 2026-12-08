@@ -1,4 +1,4 @@
-import {state} from './state.js'
+import {state, save_action_state} from './state.js'
 import {textInputArea} from './dom.js'
 
 let withAccents
@@ -13,6 +13,8 @@ export function addText(){
         const noteText = document.getElementById(i.toString());
         noteText.innerText = textArray[i]
     }
+
+    save_action_state()
 }
 
 export function getTextFromNeumes(){
