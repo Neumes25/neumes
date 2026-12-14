@@ -1,36 +1,36 @@
 @font-face {
     font-family: 'Irmologion';
-    src: url(fonts/IrmUcs.ttf) format('trueType');
+    src: url(/static/fonts/IrmUcs.ttf) format('trueType');
    }
 
 @font-face {
     font-family: 'Ftora';
-    src: url(fonts/EZ\ Fthora.ttf) format('trueType');
+    src: url(/static/fonts/EZ\ Fthora.ttf) format('trueType');
    }  
 
 @font-face {
       font-family: 'Oxeia';
-      src: url(fonts/Zoki\ EZ\ Oxeia.ttf) format('trueType');
+      src: url(/static/fonts/Zoki\ EZ\ Oxeia.ttf) format('trueType');
      }
   
 @font-face {
       font-family: 'Psaltica';
-      src: url(fonts/Zoki\ EZ\ Psaltica.ttf) format('trueType');
+      src: url(/static/fonts/Zoki\ EZ\ Psaltica.ttf) format('trueType');
      }  
 
 @font-face {
       font-family: 'Special';
-      src: url(fonts/Zoki\ EZ\ Special.ttf) format('trueType');
+      src: url(/static/fonts/Zoki\ EZ\ Special.ttf) format('trueType');
      }
   
 @font-face {
       font-family: 'Special2';
-      src: url(fonts/Zoki\ EZ\ Special-II.ttf) format('trueType');
+      src: url(/static/fonts/Zoki\ EZ\ Special-II.ttf) format('trueType');
      }  
 
 @font-face {
       font-family: 'PageNumber';
-      src: url(fonts/bell-mt-italic.ttf) format('trueType');
+      src: url(/static/fonts/bell-mt-italic.ttf) format('trueType');
      }      
   
 :root{

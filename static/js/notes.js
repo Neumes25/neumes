@@ -8,7 +8,7 @@ export function addTextboxIDs(){
     state.countTextNote = textboxes.length
 }
 
-export function addNoteWithText(note, font){
+export function addNoteWithText(note, font, top=0, left=0){
 
     const newText = document.createElement('div')
     newText.classList.add("text")
@@ -17,6 +17,12 @@ export function addNoteWithText(note, font){
     const newNote = document.createElement('div')
     newNote.innerHTML=note
     newNote.classList.add(font, 'note', 'withText')
+
+        if (top!==0 || left !==0){
+           newNote.style.position='relative'
+           newNote.style.top=`${top}px`;
+           newNote.style.left=`${left}px`;
+    }    
     
 
     newNote.appendChild(newText)

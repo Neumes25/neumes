@@ -1,0 +1,78 @@
+<div class="pageSetup Button-menu">
+
+    <br>
+    <br>
+
+    <div class="buttonsDashboard">
+    
+        <div class="button-container"> <button onclick="justify()" class='no-border-button'><img src="/static/images/justify.png" class="button-image"></button> <div class="hiddenText" style="transform: translateX(-5%);">Justify</div> </div>
+        <div class="button-container"> <button name=" " onclick="newSpace()" class="no-border-button"><img src="/static/images/space.png" class="button-image"></button> <div class="hiddenText" style="transform: translateX(-5%);">White<br>Space</div> </div>
+        <div class="button-container"> <button name="Enter" onclick="newLine()" class="no-border-button"><img src="/static/images/enter.png" class="button-image"></button> <div class="hiddenText" style="transform: translateX(-5%);">New Line</div> </div> 
+        <div class="button-container"> <button onclick="newLineAtStart()" class="no-border-button"><img src="/static/images/down.png" class="button-image"></button> <div class="hiddenText" style="transform: translateX(-5%);">Bring Down</div> </div>
+        <div class="button-container"> <button onclick="deleteNewLineAtStart()" class="no-border-button"><img src="/static/images/down.png" class="button-image" style="rotate: 180deg;"></button> <div class="hiddenText" style="transform: translateX(-10%);">Bring Up</div> </div>
+        <div class="button-container"> <button onclick="showTextBoxMenu()" class="no-border-button"><img src="/static/images/textBox.png" class="button-image"></button> <div class="hiddenText" style="transform: translateX(-10%);">Text Box</div> </div> 
+        <div class="button-container pageNumberDiv"> <button onclick="activetePageNumbers()" class='no-border-button'><img src="/static/images/pageNumber.png"  class="button-image"></button>       
+        <input type="number" onchange="updatePageNumber(value)" id="pageNumberInput"/> <div class="hiddenText" style="transform: translate(-155%, 65%);">Add Page Number</div></div>         
+    </div>                
+        
+    <br><br>
+
+    <div id="textBoxMenu">
+    <label>TextBox Font</label>
+        <select id="textBoxFont">
+            <option value="CSL">Churchslavonic</option>
+            <option value="MKD">Macedonian</option>      
+        </select>
+        
+        <br><br>
+    
+    <label>TextBox Font Size: <span id="fontSizeValue">16</span></label>
+        <br>
+        <input type="range" id="textBoxFontSize" min="10" max="48" value="16"> 
+
+        <br><br>
+        <label>Label Colour</label>
+
+          <input type="radio" id="black" name="textBoxColour" value="black"><label for="black">Black</label>
+
+          <input type="radio" id="red" name="textBoxColour" value="red"><label for="red">Red</label>
+          
+        <br>
+
+        <button onclick="addTextBox()">Add Text Box</button>
+        <br><br> Note: Select the TextBox to move it with Click. After that Doubleckick to edit. Esc to deselect.
+        <br><br>  
+
+        <label>Two columns: </label>   <input type="checkbox" id="twoColumns" value="on">
+
+        <br>  
+
+        <details><summary>Common Labels:</summary>
+            {% for label in labels %}
+                <br>
+                <button
+                    onclick="addTextBox('{{ label.value }}', 'CSL')"
+                    style="font-family: Irmologion;">
+                    {{ label.value }}
+                </button>
+            {% endfor %}
+        </details>
+
+        <br>         
+
+    </div>
+
+
+    <br>Starting Martirias:
+
+        {% for martiria_group in starting_martirias %}
+            {% for note in martiria_group.notes %}
+            <button 
+                class="startMartiriaButton" 
+                onclick="addTitleMartira(`{{ note.function_argument | safe }}`, '{{ martiria_group.type }}')">
+                {{ note.button_value | safe }}
+            </button>
+            {% endfor %}
+        {% endfor %}
+
+</div>

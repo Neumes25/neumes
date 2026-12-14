@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy"
       content="frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com;">
-    <link rel="stylesheet" href="helpstyle.css">
+    <link rel="stylesheet" href="/static/css/helpstyle.css">
     <script src="scripts/main.js" defer></script>
     <title>Neumes Getting Started</title>
     <link rel="icon" type="images/x-icon" href="images/favicon_io/apple-touch-icon.png">
@@ -16,6 +16,7 @@
 
 <body>
 
+{% include 'page_components/header.html' %}       
     <br>
     
     <h1>Getting Started with Neumes</h1>
@@ -184,6 +185,8 @@
     <iframe class="tutorial-video" width="875" height="416" src="https://www.youtube-nocookie.com/embed/XgaXqNqUc9I" title="Neumes App Tutorial Part 5: Export and import chants" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen> </iframe>
 
     <br><br><br><br><br>
+
+{% include 'page_components/footer.html' %}
 </body>
 
 

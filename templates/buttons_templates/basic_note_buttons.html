@@ -1,0 +1,17 @@
+<div class="BasicNotesButtons Button-menu">
+
+    {% for neume in basic_note_buttons %}
+        <button
+            name="{{ neume.name }}"
+            onclick="{{ neume.function }}"
+            class="{{ neume.button_class }}">
+            {{ neume.button_value | safe }}
+        </button>
+
+        {% if neume.button_value == "|<span class='special'>j</span>" %}
+            <br><br>
+        {% endif %}
+
+    {% endfor %}
+
+</div>

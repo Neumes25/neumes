@@ -1,0 +1,100 @@
+<div class="martiriasButtons Button-menu">
+
+    <br>
+    <details>
+    <summary>Diatonic Scale:</summary> 
+    <br>
+
+        {% for neume in diatonic_martirias %}  
+
+          <button 
+            onclick="addMartiria( {{ neume.arguments | safe }} )"
+            class="red oneNoteButton {{ neume.font }}">
+            {{ neume.value }}
+          </button>
+
+        {% endfor %}
+
+    </details>
+
+
+    <br><br>
+
+    
+    <details>  
+    <summary>Enharmonic Scale:</summary>
+    <br>
+
+        {% for neume in enharmonic_martirias %}  
+
+          <button 
+            onclick="addMartiria( {{ neume.arguments | safe }} )"
+            class="red oneNoteButton {{ neume.font }}">
+            {{ neume.value }}
+        </button>
+
+        {% endfor %}
+    </details>  
+
+
+    <br><br>
+
+    
+    <details>
+    <summary>Hard Chromatic Scale: </summary>
+        
+    <br>
+
+        {% for neume in hard_hromatic_martirias %}  
+
+          <button 
+            onclick="addMartiria( {{ neume.arguments | safe }} )"
+            class="red oneNoteButton {{ neume.font }}">
+            {{ neume.value }}
+        </button>
+
+        {% endfor %}
+    </details>
+
+
+    <br><br>
+
+
+    <details>
+    <summary>Soft Chromatic Scale:</summary> <br> 
+
+        {% for neume in soft_hromatic_martirias %}  
+
+          <button 
+            onclick="addMartiria( {{ neume.arguments | safe }} )"
+            class="red oneNoteButton {{ neume.font }}">
+            {{ neume.value | safe}}
+          </button>
+
+        {% endfor %}
+
+    </details>
+
+    
+    <br> 
+    <br>
+
+
+    <details>
+    <summary>Temporal:</summary> 
+    <br>
+
+        {% for neume in temporal_martirias %}  
+
+          <button 
+            onclick="addMartiria( {{ neume.value }}, 'special' )"
+            class="red oneNoteButton special">
+            {{ neume.value | safe}}
+        
+           </button>
+
+        {% endfor %}
+
+    </details>  
+
+</div>

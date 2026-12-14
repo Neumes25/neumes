@@ -1,0 +1,18 @@
+<div class="FtoraButtons Button-menu">
+
+    {% for neume in ftora_buttons %}
+        
+        <button
+            onclick="addFtora({{ neume.arguments | safe }})"
+            class="oneNoteButton ftora red">
+            {{ neume.button_value | safe }}
+        </button>
+
+            {% if loop.index == 7 or loop.index == 14 or (loop.index > 14 and (loop.index - 14) % 4 == 0) %}
+                  <br><br>
+            {% endif %}
+
+    {% endfor %}
+
+</div>
+

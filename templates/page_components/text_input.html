@@ -1,0 +1,27 @@
+<div class="textInput Button-menu"> 
+        <textarea id="textInputArea"></textarea>
+        <button onclick="addText()">Add Text</button>
+        <button onclick="removeAccents()">Remove Accents</button>
+        <button onclick="addAccentsBack()">Add AccentsBack</button>
+        <button onclick="removePunctuation()">Remove Punctuation</button>
+        <button onclick="getTextFromNeumes()">Get Text from Neumes</button>
+        <br>
+        <br>
+          
+
+        <details>
+            <summary>Churchslavonic Letters:</summary>
+            Click on a letter to copy it to the clipboard: <br> <br>
+            <button class="letterButton" onclick="copyToClipboard('F')">F</button>
+
+                {% for letter in letters %}
+                    <button
+                        class="letterButton"
+                        onclick="copyToClipboard(' {{ letter.value }} ')">
+                        {{ letter.value }}
+                    </button>  
+                {% endfor %}
+
+        </details>
+      
+</div>

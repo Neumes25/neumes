@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script type="module" src="/static/js/main.js" defer></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <title>Neumes</title>
+    <link rel="icon" type="images/x-icon" href="/static/images/favicon_io/apple-touch-icon.png">
+</head>
+
+<body>
+
+{% include 'page_components/header.html' %}
+
+{% include 'page_components/buttons_dashboard.html' %}
+
+
+<div class="main">
+
+
+  {% include 'page_components/paper.html' %}
+
+  <aside class="notesButtons">
+       
+  {% include 'buttons_templates/basic_note_buttons.html' %}
+
+  {% include 'buttons_templates/temporal_notes_buttons.html' %}  
+
+  {% include 'buttons_templates/martirias_buttons.html' %}
+
+  {% include 'buttons_templates/ftora_buttons.html' %}
+
+  {% include 'buttons_templates/ison_extras_buttons.html' %}
+
+  {% include 'page_components/import_neumes.html' %}
+
+  {% include 'page_components/text_input.html' %}
+    
+  {% include 'page_components/page_setup.html' %}        
+
+  </aside>
+
+</div>
+
+{% include 'page_components/footer.html' %}
+
+</body>
+</html>

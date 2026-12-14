@@ -1,0 +1,59 @@
+<div class="IsonButtons Button-menu">
+
+    {% for neume in ison_buttons %}
+        
+        <button
+            onclick="addIson({{ neume.arguments | safe }})" 
+            class="oneNoteButton special2 red">
+                <span class="grey-blur psaltica">
+                    {% if loop.index is odd %}0{% else %}!{% endif %}
+                </span>
+            {{ neume.button_value | safe }}
+
+        </button>
+
+    {% endfor %}
+        
+        <button onclick="addIson('>')" class="red oneNoteButton special2"><span class="grey-blur psaltica">0</span>></button>
+        <button style="height:63px; position:relative;" onclick="addIson(`<span style='position:relative; left:-14px;'>V</span>`); addIson(`<span>m</span>`); addNoteNoText(`<span class='red note' style='font-family:Calibri; font-size:16pt; position:relative; left:-27px; top:-24px;'>-</span>`)" class="oneNoteButton special2 red"><span class="grey-blur psaltica">0</span><span style="position:relative; left:-10px;">V</span><span>m</span><span style="position:absolute;  left:25px; font-family:Calibri; font-size:12pt;">-</span></button>
+        
+
+    <br><br>
+
+
+    {% for neume in extras_1 %}
+        <button
+            onclick="addFtora('{{ neume.value | safe }}')" 
+            class="oneNoteButton ftora red">
+                <span class="grey-blur psaltica">
+                  0
+                </span>
+            {{ neume.value  }}
+        </button>
+    {% endfor %}
+
+    <br><br>
+
+
+    <button name="~" onclick="addNoteNoText('J', 'psaltica')"   class="oneNoteButton psaltica">J</button>
+    <button name="~" onclick="addNoteNoText('j', 'psaltica')"   class="oneNoteButton psaltica">j</button>
+    <button name="~" onclick="addNoteNoText('y', 'oxeia')"   class="oneNoteButton oxeia">y</button>
+    <button name="~" onclick="addNoteNoText('u', 'oxeia')"   class="oneNoteButton oxeia">u</button>
+    <button name="~" onclick="addNoteNoText('t', 'oxeia')"   class="oneNoteButton oxeia">t</button>
+    <button name="~" onclick="addNoteNoText('r', 'oxeia')"   class="oneNoteButton oxeia">r</button>
+
+    <br>
+
+    {% for _ in range (2, 9) %}
+        <button
+            onclick="addFtora({{ _  }}, 'special2')" 
+            class="oneNoteButton special2">
+                <span class="grey-blur psaltica">
+                  0
+                </span>
+            {{ _  }}
+        </button>
+    {% endfor %}
+
+
+ </div>

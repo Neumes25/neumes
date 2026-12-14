@@ -1,0 +1,16 @@
+<div class="TemporalNotesButtons Button-menu">
+
+    {% for neume in temporal_buttons %}
+        <button
+            {% if neume.name %}name="{{ neume.name | e }}"{% endif %}
+            onclick="addTemporalNote({{ neume.arguments | safe }})"
+            class="{{ neume.button_class }}">
+            {{ neume.button_value | safe }}
+        </button>
+    {% endfor %}
+    
+        <button onclick="addIson(':', 'special2')" class="twoNoteButton psaltica"><span class="grey-blur">00</span><span class="special2">:</span></button>
+        <button onclick='addIson(`"`, "special2")' class="twoNoteButton psaltica"><span class="grey-blur">00</span><span class="special2">"</span></button>
+        <button onclick="addIson(';', 'special2')" class="twoNoteButton psaltica"><span class="grey-blur">00</span><span class="special2">;</span></button>
+        <button onclick="addIson(`'`, 'special2')" class="twoNoteButton psaltica"><span class="grey-blur">00</span><span class="special2">'</span></button>
+</div>

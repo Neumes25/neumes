@@ -3,13 +3,15 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=, initial-scale=1.0">
-        <link rel="stylesheet" href="helpstyle.css">
+        <link rel="stylesheet" href="/static/css/styles.css">
         <title>Neumes: About</title>
         <link rel="icon" type="images/x-icon" href="images/favicon_io/apple-touch-icon.png">
     
     </head>
 <body>
-    
+
+{% include 'page_components/header.html' %}    
+
     <br>
     
     <h1>About</h1>
@@ -59,6 +61,8 @@ A multitude of Starting Martirias are predefined and can be added using the Star
 
 <h3>Adding content on empty space</h3>
 Empty spaces or lines can be added to the page. They have HTML content editable property so they can writen into with text or images. If font, text size, colour or similar features need to be modified, the export HTML function can be used.
+
+{% include 'page_components/footer.html' %}
 
 </body>
 </html>
